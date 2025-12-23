@@ -1,0 +1,29 @@
+local player = game:GetService("Players").LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- GUI
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "BlinkGui"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+-- Texte plein écran
+local textLabel = Instance.new("TextLabel")
+textLabel.Size = UDim2.new(1, 0, 1, 0)
+textLabel.Position = UDim2.new(0, 0, 0, 0)
+textLabel.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+textLabel.BorderSizePixel = 0
+textLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+textLabel.TextScaled = true
+textLabel.TextWrapped = true
+textLabel.Font = Enum.Font.GothamBlack
+textLabel.Text = "ALORS SA FAIT QUOI DE SE FAIRE SCAM FALLAIT ECOUTER TES GRAND FRERE XD"
+textLabel.Parent = screenGui
+
+-- Effet clignotant
+while true do
+	textLabel.Visible = true
+	task.wait(1) -- vitesse ON
+	textLabel.Visible = false
+	task.wait(1) -- vitesse OFF
+end
